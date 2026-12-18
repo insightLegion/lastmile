@@ -119,6 +119,15 @@ scripts/    chart generator for the paper
 
 <p align="center"><img src="media/route-ascii.jpg" width="520" alt="The optimal 7,430 km route through the 16 hubs, drawn with ASCII characters"></p>
 
+## Contributors
+
+| Name | Roll | Reg |
+| --- | --- | --- |
+| Aritra Ghosh | 10000225042 | 251000110814 |
+| Kaustab Ray Pradhan | 10000225020 | 251000110792 |
+| Biswarup Bhattacharjee | 10000225026 | 251000110798 |
+| [Trideep Sasmal](https://trideep.vercel.app) | 10000225057 | 251000110845 |
+
 ## Credits
 
 - Typeface in the visualiser and the film: Overpass (SIL Open Font License).
