@@ -2,7 +2,8 @@
 
 **Courier route optimisation with graphs, spanning trees and the travelling salesman problem.**
 A Data Structures and Algorithms course project in C, with a web visualiser, a paper and slides.
-By Aritra Ghosh, Kaustab Ray Pradhan, Biswarup Bhattacharjee and **[Trideep Sasmal](https://trideep.vercel.app)**.
+By Aritra Ghosh, Kaustab Ray Pradhan, Biswarup Bhattacharjee and **[Trideep Sasmal](https://trideep.vercel.app)**,
+B.Tech Information Technology, Maulana Abul Kalam Azad University of Technology, West Bengal.
 
 [![The LastMile film: 16 hubs, one van, which order?](media/lastmile-film.gif)](media/lastmile-film.mp4)
 

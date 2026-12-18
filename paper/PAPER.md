@@ -9,7 +9,8 @@
 | Biswarup Bhattacharjee | 10000225026 | 251000110798 |
 | **<mark>[Trideep Sasmal](https://trideep.vercel.app)</mark>** | **10000225057** | **251000110845** |
 
-Department of Information Technology, B.Tech
+Department of Information Technology, B.Tech\
+Maulana Abul Kalam Azad University of Technology, West Bengal
 
 ---
 
