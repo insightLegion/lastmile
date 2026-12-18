@@ -2,10 +2,12 @@
 
 **Course project, Data Structures and Algorithms (B.Tech Information Technology)**
 
-**Aritra Ghosh** (Roll 10000225042, Reg 251000110814)
-**Kaustab Ray Pradhan** (Roll 10000225020, Reg 251000110792)
-**Biswarup Bhattacharjee** (Roll 10000225026, Reg 251000110798)
-**Trideep Sasmal** (Roll 10000225057, Reg 251000110845)
+| Author | Roll number | Registration number |
+| --- | --- | --- |
+| Aritra Ghosh | 10000225042 | 251000110814 |
+| Kaustab Ray Pradhan | 10000225020 | 251000110792 |
+| Biswarup Bhattacharjee | 10000225026 | 251000110798 |
+| **<mark>[Trideep Sasmal](https://trideep.vercel.app)</mark>** | **10000225057** | **251000110845** |
 
 Department of Information Technology, B.Tech
 

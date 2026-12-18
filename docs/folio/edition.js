@@ -5,7 +5,7 @@ const edition = {
   ],
   "cover": {
     "title": "LastMile: Courier Route Optimisation with Spanning Trees and the Travelling Salesman Problem",
-    "authors": "LastMile project",
+    "authors": "Aritra Ghosh, Kaustab Ray Pradhan, Biswarup Bhattacharjee, Trideep Sasmal",
     "source": "Course project · Data Structures and Algorithms",
     "page": 1,
     "from": 188,
