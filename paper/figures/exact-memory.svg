@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="The Held-Karp table doubles with each stop">
+<rect width="760" height="430" fill="#fff"/>
+<text x="70" y="26" font-size="17" font-weight="700" fill="#10202B">The Held-Karp table doubles with each stop</text>
+<text x="70" y="45" font-size="13" fill="#55626B">Peak heap use of the exact solver in MB, log scale, measured by the allocation tracker.</text>
+<line x1="70" x2="570" y1="374.0" y2="374.0" stroke="#D5DCE0"/>
+<text x="62" y="378.0" font-size="12" text-anchor="end" fill="#55626B">0.001</text>
+<line x1="70" x2="570" y1="311.2" y2="311.2" stroke="#D5DCE0"/>
+<text x="62" y="315.2" font-size="12" text-anchor="end" fill="#55626B">0.01</text>
+<line x1="70" x2="570" y1="248.4" y2="248.4" stroke="#D5DCE0"/>
+<text x="62" y="252.4" font-size="12" text-anchor="end" fill="#55626B">0.1</text>
+<line x1="70" x2="570" y1="185.6" y2="185.6" stroke="#D5DCE0"/>
+<text x="62" y="189.6" font-size="12" text-anchor="end" fill="#55626B">1</text>
+<line x1="70" x2="570" y1="122.8" y2="122.8" stroke="#D5DCE0"/>
+<text x="62" y="126.8" font-size="12" text-anchor="end" fill="#55626B">10</text>
+<line x1="70" x2="570" y1="60.0" y2="60.0" stroke="#D5DCE0"/>
+<text x="62" y="64.0" font-size="12" text-anchor="end" fill="#55626B">100</text>
+<text x="70.0" y="392" font-size="12" text-anchor="middle" fill="#55626B">5</text>
+<text x="103.3" y="392" font-size="12" text-anchor="middle" fill="#55626B">6</text>
+<text x="136.7" y="392" font-size="12" text-anchor="middle" fill="#55626B">7</text>
+<text x="170.0" y="392" font-size="12" text-anchor="middle" fill="#55626B">8</text>
+<text x="203.3" y="392" font-size="12" text-anchor="middle" fill="#55626B">9</text>
+<text x="236.7" y="392" font-size="12" text-anchor="middle" fill="#55626B">10</text>
+<text x="270.0" y="392" font-size="12" text-anchor="middle" fill="#55626B">11</text>
+<text x="303.3" y="392" font-size="12" text-anchor="middle" fill="#55626B">12</text>
+<text x="370.0" y="392" font-size="12" text-anchor="middle" fill="#55626B">14</text>
+<text x="436.7" y="392" font-size="12" text-anchor="middle" fill="#55626B">16</text>
+<text x="503.3" y="392" font-size="12" text-anchor="middle" fill="#55626B">18</text>
+<text x="570.0" y="392" font-size="12" text-anchor="middle" fill="#55626B">20</text>
+<text x="320.0" y="418" font-size="13" text-anchor="middle" fill="#10202B">Number of stops (n)</text>
+<text transform="translate(18 217.0) rotate(-90)" font-size="13" text-anchor="middle" fill="#10202B">Peak heap use (MB)</text>
+<path d="M70.0,374.0 L103.3,374.0 L136.7,344.0 L170.0,317.3 L203.3,295.2 L236.7,273.4 L270.0,251.9 L303.3,230.5 L370.0,188.1 L436.7,146.3 L503.3,105.1 L570.0,64.3" fill="none" stroke="#2F6FDE" stroke-width="2.5" stroke-dasharray="" stroke-linejoin="round"/>
+<circle cx="70.0" cy="374.0" r="3" fill="#2F6FDE"/>
+<circle cx="103.3" cy="374.0" r="3" fill="#2F6FDE"/>
+<circle cx="136.7" cy="344.0" r="3" fill="#2F6FDE"/>
+<circle cx="170.0" cy="317.3" r="3" fill="#2F6FDE"/>
+<circle cx="203.3" cy="295.2" r="3" fill="#2F6FDE"/>
+<circle cx="236.7" cy="273.4" r="3" fill="#2F6FDE"/>
+<circle cx="270.0" cy="251.9" r="3" fill="#2F6FDE"/>
+<circle cx="303.3" cy="230.5" r="3" fill="#2F6FDE"/>
+<circle cx="370.0" cy="188.1" r="3" fill="#2F6FDE"/>
+<circle cx="436.7" cy="146.3" r="3" fill="#2F6FDE"/>
+<circle cx="503.3" cy="105.1" r="3" fill="#2F6FDE"/>
+<circle cx="570.0" cy="64.3" r="3" fill="#2F6FDE"/>
+<text x="580.0" y="68.3" font-size="13" font-weight="700" fill="#2F6FDE">Held-Karp table</text>
+</svg>

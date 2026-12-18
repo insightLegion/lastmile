@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LastMile: courier route visualiser</title>
+<meta name="description" content="Watch Prim, Kruskal and travelling-salesman algorithms plan a courier route, step by step.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -12 20 24'%3E%3Cpath d='M-8,10 V-3 A8,8 0 0 1 8,-3 V10 Z' fill='%23fff' stroke='%2310202B' stroke-width='1.6'/%3E%3Cpath d='M-8,-3 A8,8 0 0 1 8,-3 Z' fill='%23FFC400' stroke='%2310202B' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#app">Skip to the visualiser</a>
+
+<header class="top">
+  <a class="mark" href="./" aria-label="LastMile home">
+    <svg viewBox="-10 -12 20 24" width="22" height="26" aria-hidden="true">
+      <path d="M-8,10 V-3 A8,8 0 0 1 8,-3 V10 Z" fill="#fff" stroke="#10202B" stroke-width="1.6"/>
+      <path d="M-8,-3 A8,8 0 0 1 8,-3 Z" fill="#FFC400" stroke="#10202B" stroke-width="1.6"/>
+    </svg>
+    LastMile
+  </a>
+  <nav aria-label="Project">
+    <a href="https://github.com/insightLegion/lastmile/blob/main/paper/PAPER.md">Paper</a>
+    <a href="folio/folio.html">Guided reader</a>
+    <a href="https://github.com/insightLegion/lastmile/tree/main/slides">Slides</a>
+    <a href="https://github.com/insightLegion/lastmile">Code</a>
+  </nav>
+</header>
+
+<main id="app">
+  <section class="intro">
+    <h1>Which order should the van visit the stops?</h1>
+    <p><span id="n-stops">16</span> stops have <strong id="n-routes">653,837,184,000</strong> possible round trips.
+       Watch six algorithms choose one.</p>
+  </section>
+
+  <div class="bench">
+    <section class="map-panel" aria-label="Map of stops">
+      <svg id="map" viewBox="0 0 1000 700" role="group" aria-label="Stops and routes"></svg>
+      <div class="map-tools">
+        <button type="button" data-set="india">India hubs</button>
+        <button type="button" data-set="city">Random city</button>
+        <button type="button" id="undo">Remove last stop</button>
+        <button type="button" id="clear">Clear</button>
+        <p id="map-hint">Click the map to add a stop. Click a stop to make it the depot.</p>
+      </div>
+      <ul class="legend" aria-label="Legend">
+        <li><i class="k-tree"></i>Spanning tree</li>
+        <li><i class="k-tour"></i>Van route</li>
+        <li><i class="k-cand"></i>Being measured</li>
+        <li><i class="k-reject"></i>Rejected</li>
+      </ul>
+    </section>
+
+    <section class="side" aria-label="Algorithm">
+      <fieldset class="picker">
+        <legend>Connect all stops (minimum spanning tree)</legend>
+        <button type="button" class="sign" data-algo="prim">Prim</button>
+        <button type="button" class="sign" data-algo="kruskal">Kruskal</button>
+      </fieldset>
+      <fieldset class="picker">
+        <legend>Plan the round trip (travelling salesman)</legend>
+        <button type="button" class="sign" data-algo="nearest">Nearest neighbour</button>
+        <button type="button" class="sign" data-algo="mstwalk">Tree walk</button>
+        <button type="button" class="sign" data-algo="twoopt">2-opt repair</button>
+        <button type="button" class="sign" data-algo="heldkarp">Held-Karp (exact)</button>
+      </fieldset>
+      <p id="algo-about" class="about"></p>
+
+      <div class="player">
+        <button type="button" id="play" class="play">Play</button>
+        <button type="button" id="back" aria-label="Step back">Back</button>
+        <button type="button" id="fwd" aria-label="Step forward">Step</button>
+        <label class="speed">Speed
+          <select id="speed">
+            <option value="1400">Slow</option>
+            <option value="700" selected>Normal</option>
+            <option value="220">Fast</option>
+          </select>
+        </label>
+        <input type="range" id="scrub" min="0" max="0" value="0" aria-label="Step of the algorithm">
+        <span id="step-count" class="count"></span>
+      </div>
+
+      <p id="narration" class="narration" aria-live="polite"></p>
+      <p class="tally"><span id="tally-label">Length so far</span> <strong id="tally"></strong></p>
+
+      <div class="two">
+        <div>
+          <h2>Algorithm</h2>
+          <ol id="pseudo" class="pseudo"></ol>
+        </div>
+        <div>
+          <h2 id="ds-title">Data structure</h2>
+          <ul id="ds" class="ds"></ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="score" aria-labelledby="score-h">
+    <h2 id="score-h">Results for these stops</h2>
+    <p class="lede">Each method ran on the stops above. A shorter bar is a shorter route.</p>
+    <table>
+      <thead><tr><th scope="col">Method</th><th scope="col" class="num">Length</th><th scope="col" class="num">Above best</th><th scope="col"><span class="vh">Chart</span></th><th scope="col"><span class="vh">Show</span></th></tr></thead>
+      <tbody id="score-body"></tbody>
+    </table>
+  </section>
+
+  <section class="memory" aria-labelledby="mem-h">
+    <h2 id="mem-h">Memory the C program allocates</h2>
+    <p class="lede">The C core asks the heap for memory at run time, because the number of stops is not known when the program is compiled.
+       Move the slider to see each request grow.</p>
+    <label class="mem-n">Stops: <output id="mem-out">16</output>
+      <input type="range" id="mem-n" min="4" max="30" value="16">
+    </label>
+    <dl id="mem-bars" class="mem-bars"></dl>
+    <p id="mem-note" class="note"></p>
+  </section>
+
+  <section class="explain" aria-labelledby="ex-h">
+    <h2 id="ex-h">What the page shows</h2>
+    <div class="cols">
+      <div>
+        <h3>A tree connects, but it is not a route</h3>
+        <p>Prim and Kruskal find the minimum spanning tree: the cheapest set of roads that joins every stop.
+           A network planner needs this. A van cannot drive it as a round trip, because a tree has dead ends.</p>
+      </div>
+      <div>
+        <h3>The round trip is a harder problem</h3>
+        <p>The travelling salesman problem asks for the shortest tour through every stop. No fast exact method is known.
+           Held-Karp is exact, but its table doubles with each new stop.</p>
+      </div>
+      <div>
+        <h3>The tree still helps</h3>
+        <p>Every tour is longer than the tree, so the tree is a lower bound. A walk around the tree gives a tour
+           that is at most two times the best one. 2-opt then removes the crossings.</p>
+      </div>
+    </div>
+    <p class="more">The <a href="https://github.com/insightLegion/lastmile/blob/main/paper/PAPER.md">paper</a> explains each step from the basics, with proofs and measurements.
+       The <a href="https://github.com/insightLegion/lastmile">C source</a> is about 750 lines.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>LastMile is a Data Structures and Algorithms course project. Distances between India hubs are great-circle distances, not road distances.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
